@@ -30,3 +30,4 @@ export async function enviarDados(rota, metodo, dados) {
 
   return resultado;
 }
+//a
