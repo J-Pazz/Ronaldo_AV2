@@ -73,7 +73,7 @@ function Home() {
       <p>duracao:</p>
     </div>
      <button>
-<img src={Lixeira} alt="lixeira" />
+<img src={Lixeira} alt="lixeiraa" />
     </button>
    </div>
     </div>
