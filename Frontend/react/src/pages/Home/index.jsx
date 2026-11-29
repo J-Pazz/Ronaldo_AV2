@@ -4,6 +4,33 @@ import Lixeira from '../../assets/lixeira.png'
 function Home() {
   const [count, setCount] = useState(0)
 
+  const alunos = [
+    {
+      id: '2342asdasds',
+      name: 'Rodolfo',
+      curso: 33,
+    },
+  ];
+
+
+  const professores = [
+    {
+      id: '2342asdasds',
+      name: 'Rodolfo',
+      area: 'Ciência da Computação',
+    },
+  ];
+
+
+  const cursos = [
+    {
+      id: '2342asdasds',
+      name: 'Rodolfo',
+      duracao: 33,
+    },
+  ];
+
+
   return (<>
 
     <div className="aluno">
@@ -14,23 +41,26 @@ function Home() {
         <input name="Curso" type="text" />
         <button type="button">cadastras aluno</button>
       </form>
-   <div> 
-    <div> 
-      <p>ID do aluno:</p>
-      <p>Nome do aluno:</p>
-      <p>Curso:</p>
-    </div>
-    <button>
-<img src={Lixeira} alt="lixeira" />
-    </button>
-   </div>
+      {alunos.map((aluno) => (
+
+        <div>
+          <div>
+            <p>ID do aluno:</p>
+            <p>Nome do aluno:</p>
+            <p>Curso:</p>
+          </div>
+          <button>
+            <img src={Lixeira} alt="lixeira" />
+          </button>
+        </div>
+      ))}
     </div>,
 
 
-    
-    
-    
-    
+
+
+
+
     <div className="professor">
       <form>
         <h1>professor</h1>
@@ -39,25 +69,26 @@ function Home() {
         <input name="area" type="text" />
         <button type="button">cadastras professor</button>
       </form>
-    <div> 
-    <div> 
-      <p>ID do professor:</p>
-      <p>Nome do professor:</p>
-      <p>area:</p>
-    </div>
-     <button>
-<img src={Lixeira} alt="lixeira" />
-    </button>
-   </div>
+      {professores.map((professor) => (<div>
+        <div>
+          <p>ID do professor:</p>
+          <p>Nome do professor:</p>
+          <p>area:</p>
+        </div>
+        <button>
+          <img src={Lixeira} alt="lixeira" />
+        </button>
+      </div>)
+      )}
     </div>
 
-    
-    
-    
-    
-    
-    
-    
+
+
+
+
+
+
+
     <div className="curso">
       <form>
         <h1>curso</h1>
@@ -66,16 +97,16 @@ function Home() {
         <input name="duracao" type="text" />
         <button type="button">cadastras curso</button>
       </form>
-    <div> 
-    <div> 
-      <p>ID do curso:</p>
-      <p>Nome do curso:</p>
-      <p>duracao:</p>
-    </div>
-     <button>
-<img src={Lixeira} alt="lixeiraa" />
-    </button>
-   </div>
+      {cursos.map((curso) => (<div>
+        <div>
+          <p>ID do curso:</p>
+          <p>Nome do curso:</p>
+          <p>duracao:</p>
+        </div>
+        <button>
+          <img src={Lixeira} alt="lixeira" />
+        </button>
+      </div>))}
     </div>
 
   </>
