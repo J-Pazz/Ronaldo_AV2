@@ -6,17 +6,16 @@ function Home() {
 
   const alunos = [
     {
-      id: '2342asdasds',
+      id: '0000001',
       name: 'Rodolfo',
-      curso: 33,
+      curso: 'Ciência da Computação',
     },
   ];
 
-
-  const professores = [
+const professores = [
     {
-      id: '2342asdasds',
-      name: 'Rodolfo',
+      id: '0000001',
+      name: 'Cleber',
       area: 'Ciência da Computação',
     },
   ];
@@ -24,15 +23,16 @@ function Home() {
 
   const cursos = [
     {
-      id: '2342asdasds',
-      name: 'Rodolfo',
-      duracao: 33,
+      id: '0000001',
+      name: 'Ciência da Computação',
+      duracao: 5,
     },
   ];
 
 
-  return (<>
 
+  return (<>
+  
     <div className="aluno">
       <form>
         <h1>aluno</h1>
@@ -45,9 +45,9 @@ function Home() {
 
         <div>
           <div>
-            <p>ID do aluno:</p>
-            <p>Nome do aluno:</p>
-            <p>Curso:</p>
+            <p>ID do aluno: {aluno.id}</p>
+            <p>Nome do aluno: {aluno.name}</p>
+            <p>Curso: {aluno.curso} </p>
           </div>
           <button>
             <img src={Lixeira} alt="lixeira" />
@@ -56,12 +56,7 @@ function Home() {
       ))}
     </div>,
 
-
-
-
-
-
-    <div className="professor">
+<div className="professor">
       <form>
         <h1>professor</h1>
         <input name="ID do professor" type="number" />
@@ -69,11 +64,11 @@ function Home() {
         <input name="area" type="text" />
         <button type="button">cadastras professor</button>
       </form>
-      {professores.map((professor) => (<div>
+      {professores.map((professor) => (<div key={professor.id}>
         <div>
-          <p>ID do professor:</p>
-          <p>Nome do professor:</p>
-          <p>area:</p>
+          <p>ID do professor: {professor.id}</p>
+          <p>Nome do professor: {professor.name}</p>
+          <p>area: {professor.area}</p>
         </div>
         <button>
           <img src={Lixeira} alt="lixeira" />
@@ -97,17 +92,18 @@ function Home() {
         <input name="duracao" type="text" />
         <button type="button">cadastras curso</button>
       </form>
-      {cursos.map((curso) => (<div>
+      {cursos.map((curso) => (<div key={curso.id}>
         <div>
-          <p>ID do curso:</p>
-          <p>Nome do curso:</p>
-          <p>duracao:</p>
+          <p>ID do curso: {curso.id}</p>
+          <p>Nome do curso: {curso.name}</p>
+          <p>duracao: {curso.duracao}</p>
         </div>
         <button>
           <img src={Lixeira} alt="lixeira" />
         </button>
       </div>))}
     </div>
+
 
   </>
   )
