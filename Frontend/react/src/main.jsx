@@ -8,31 +8,22 @@ import './style.css'
 import Lixeira from './assets/lixeira.png'
 import { buscarAlunos, cadastrarAluno, excluirAluno } from './services/api'
 
-function Home() {
+  function Home() {
   const [alunos, setAlunos] = useState([])
+  const [professores, setProfessores] = useState([])
+  const [cursos, setCursos] = useState([])
+
+  const [id, setId] = useState('')
   const [nome, setNome] = useState('')
   const [curso, setCurso] = useState('')
+
   const [erro, setErro] = useState('')
   const [mensagem, setMensagem] = useState('')
 
   // Dados dos professores
-  const professores = [
-    {
-      id: '0000001',
-      name: 'Cleber',
-      area: 'Ciência da Computação',
-    },
-  ]
 
   // Dados dos cursos
-  const cursos = [
-    {
-      id: '0000001',
-      name: 'Ciência da Computação',
-      duracao: 5,
-    },
-  ]
-
+ 
   // Buscar alunos no Backend
   async function carregarAlunos() {
     try {
@@ -54,8 +45,13 @@ function Home() {
     event.preventDefault()
 
     try {
-      await cadastrarAluno({ nome, curso })
+      await cadastrarAluno({
+        id: Number(id),
+        nome,
+        curso
+      })
 
+      setId('')
       setNome('')
       setCurso('')
       setMensagem('Aluno cadastrado com sucesso!')
@@ -84,6 +80,14 @@ function Home() {
       <div className="aluno">
         <form onSubmit={handleCadastroAluno}>
           <h1>Aluno</h1>
+
+          <input
+            type="number"
+            placeholder="ID do aluno"
+            value={id}
+            onChange={(event) => setId(event.target.value)}
+            required
+          />
 
           <input
             type="text"
