@@ -1,36 +1,15 @@
 import { useState } from 'react'
 import './style.css'
 import Lixeira from '../../assets/lixeira.png'
+import api from '../../lib/api'
+
 function Home() {
-  const [count, setCount] = useState(0)
+  let [alunos, setAlunos] = useState([])
 
-  const alunos = [
-    {
-      id: '0000001',
-      name: 'Rodolfo',
-      curso: 'Ciência da Computação',
-    },
-  ];
-
-const professores = [
-    {
-      id: '0000001',
-      name: 'Cleber',
-      area: 'Ciência da Computação',
-    },
-  ];
-
-
-  const cursos = [
-    {
-      id: '0000001',
-      name: 'Ciência da Computação',
-      duracao: 5,
-    },
-  ];
-
-
-
+async function handleSubmitAluno(event) {
+ await api.get('/alunos')
+}
+  
   return (<>
   
     <div className="aluno">
@@ -76,12 +55,6 @@ const professores = [
       </div>)
       )}
     </div>
-
-
-
-
-
-
 
 
     <div className="curso">

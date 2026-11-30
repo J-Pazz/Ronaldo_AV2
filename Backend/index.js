@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
-
+import path from 'path'
+import { fileURLToPath } from 'url'
 const app = express();
 
 // Middlewares
@@ -150,6 +151,20 @@ app.post("/professores", (req, res) => {
 
   res.status(201).json(novoProfessor);
 });
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
+const frontendPath = path.join(
+    __dirname,
+    '../Frontend/react/dist'
+)
+
+app.use(express.static(frontendPath))
+
+app.get('/{*splat}', (req, res) => {
+    res.sendFile(path.join(frontendPath, 'index.html'))
+})
 
 // SERVIDOR
 app.listen(3001, () => {
